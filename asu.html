@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Sınıf Paneli</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: #f4f6f9;
+    text-align: center;
+}
+.container {
+    width: 400px;
+    margin: auto;
+}
+.box {
+    background: white;
+    padding: 15px;
+    margin: 15px 0;
+    border-radius: 10px;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>📚 Sınıf Paneli</h2>
+
+<div class="box">
+    <h3>📅 Plan</h3>
+    <p id="plan1"></p>
+    <p id="plan2"></p>
+    <p id="plan3"></p>
+</div>
+
+<div class="box">
+    <h3>💬 Günün Sözü</h3>
+    <p id="soz"></p>
+</div>
+
+</div>
+
+<script>
+
+const sheetID = "1UGfWj0RJl3aJk7k33c-dzdN4Wov2NPCmNGRJDeniJd4";
+const url = `https://opensheet.elk.sh/${sheetID}/panel`;
+
+fetch(url)
+.then(res => res.json())
+.then(data => {
+    document.getElementById("plan1").innerText = data[0].plan1;
+    document.getElementById("plan2").innerText = data[1].plan2;
+    document.getElementById("plan3").innerText = data[2].plan3;
+    document.getElementById("soz").innerText = data[3].soz;
+});
+
+</script>
+
+</body>
+</html>
